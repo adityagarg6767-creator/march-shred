@@ -108,8 +108,8 @@ const MEALS = {
   office: [
     Object.assign({}, WAKE, { time: '6:30 am' }),
     { id: 'post', name: 'Breakfast (after gym)', time: '8:30 am', note: 'Make it at the PG before office.', opts: [
-      opt('Microwave mug omelette + bread', '2 eggs + 3 whites, onion, chilli, salt. 2 min, stir at 1 min', { egg: 2, white: 3, bread: 2 }),
-      opt('Whey + 2 boiled eggs + banana', 'Fastest option. Boil a batch of eggs every 2 days', { whey: 1, egg: 2, fruit: 1 }, { whey: true }),
+      opt('Air-fryer omelette + bread', '2 eggs + 3 whites, onion, chilli in a small steel bowl. 160°C for 8–10 min', { egg: 2, white: 3, bread: 2 }),
+      opt('Whey + 2 boiled eggs + banana', 'Fastest option. Air-fryer "boil" 6 eggs every 2 days (see recipes)', { whey: 1, egg: 2, fruit: 1 }, { whey: true }),
       opt('Overnight protein oats', 'Night before: 40 g oats + 1 scoop whey + 150 ml milk + ½ banana', { oats: 1, whey: 1, milk: 0.6, fruit: 0.5 }, { whey: true }),
       opt('Air-fryer egg muffins + bread', 'Batch-made: 3 egg muffins (veggies inside) + 1 brown bread', { egg: 3, bread: 1 }),
       opt('Paneer sandwich (pack it)', '2 brown bread, 75 g paneer, onion, chutney. Air-fry 5 min', { bread: 2, paneer: 0.75 }),
@@ -124,7 +124,7 @@ const MEALS = {
     ] },
     { id: 'snack', name: 'Office snack', time: '5:00 pm', note: 'Carry it. The office vending machine is the enemy.', opts: [
       opt('Roasted chana + black coffee', '', { chana: 1, black: 1 }),
-      opt('2 boiled eggs', 'Carry from the PG', { egg: 2 }),
+      opt('2 boiled eggs', 'Air-fryer boiled, carried from the PG', { egg: 2 }),
       opt('Greek yogurt cup + fruit', '', { hung: 0.67, fruit: 1 }),
       opt('Whey shake', 'Shaker + 1 scoop in office drawer', { whey: 1 }, { whey: true }),
       opt('Makhana + chaas', 'Roasted makhana pack + masala chaas from the canteen', { makhana: 1, chaas: 1 }),
@@ -133,9 +133,9 @@ const MEALS = {
     { id: 'dinner', name: 'Dinner at PG', time: '8:30 pm', opts: [
       opt('Air-fryer paneer tikka', '100 g paneer + curd marinade, salad, 1 roti', { paneer: 1, dahi: 0.3, roti: 1, salad: 1 }),
       opt('Air-fryer soya tikka', '40 g soya, curd + tikka masala, salad, 1 roti', { soya: 1.33, dahi: 0.5, oil: 0.5, roti: 1, salad: 1 }),
-      opt('Egg bhurji + 2 bread', '3 eggs + 3 whites, salad', { egg: 3, white: 3, bread: 2, salad: 1 }),
+      opt('Air-fryer egg bhurji + 2 bread', '3 eggs + 3 whites in a steel bowl, 160°C 10 min, stir at 5. Salad', { egg: 3, white: 3, bread: 2, salad: 1 }),
       opt('PG food / ordered', 'Dal + 2 roti + sabzi + 2 boiled eggs. No naan, no butter', { dal: 1, roti: 2, sabzi: 1, egg: 2 }),
-      opt('Microwave soya masala bowl', '40 g soya: microwave 4 min in water, squeeze, toss with curd + masala, 2 bread', { soya: 1.33, dahi: 0.5, bread: 2, salad: 1 }),
+      opt('No-cook soya masala bowl', '40 g soya soaked in water since morning, squeezed, tossed with curd + masala + onion, 2 bread', { soya: 1.33, dahi: 0.5, bread: 2, salad: 1 }),
       opt('Air-fryer tofu tikka', '150 g tofu, curd + peri-peri, 180°C 12 min, salad, 1 roti', { tofu: 1.5, dahi: 0.3, roti: 1, salad: 1 }),
       opt('Peri-peri egg + paneer bowl', '2 boiled eggs + 50 g air-fried paneer + big salad + 1 roti', { egg: 2, paneer: 0.5, salad: 1, roti: 1 }),
     ] },
@@ -156,12 +156,13 @@ const DIET_GUIDE = [
     <p>You don't need to count perfectly. Pick one option for each meal, tap extras when you slip, and watch the two bars. The numbers are home-cooking estimates.</p>`],
   ['Talk to Mummy (home cooking)', `<ul class="plain"><li>1 tsp oil per person per dish. Less tadka in dal.</li><li>No ghee or butter on your rotis.</li><li>Keep a katori of dahi for you at every meal.</li><li>Paneer or soya chunks for you 3–4 dinners a week.</li><li>Salad on the table every meal (cucumber, onion, tomato, lemon).</li><li>Keep 6 boiled eggs in the fridge.</li><li><b>Sweet boxes out of sight</b>, inside a cupboard. That's half the battle.</li></ul>`],
   ['Office canteen: the plate rule', `<ul class="plain"><li><b>Half plate</b> sabzi + salad.</li><li><b>Quarter plate</b> protein: dal, paneer, chole, rajma, dahi/raita, eggs.</li><li><b>Quarter plate</b> carbs: 2 roti <b>or</b> 1 katori rice.</li><li>Skip: puri, bhature, pakode, fried rice, the sweet dish, papad with oil.</li><li>Gravy dish? Take the pieces, leave the oil and gravy pool.</li></ul>`],
-  ['PG air-fryer & microwave recipes', `<p><b>Paneer tikka</b>: cube 100 g paneer, mix with 2 tbsp curd, tikka masala, chilli, salt. Air-fry at 180°C for 12 min, shake halfway. Add onion and capsicum chunks.</p>
-    <p><b>Soya tikka</b>: boil 40 g soya chunks for 5 min, squeeze out the water, coat in curd + tikka masala + a few drops of oil. 190°C for 10 min.</p>
-    <p><b>Mug omelette</b>: 2 eggs + 3 whites, onion, chilli, salt in a big mug. Microwave 1 min, stir, 1 more min.</p>
+  ['PG air-fryer recipes (no microwave, no stove)', `<p><b>Paneer tikka</b>: cube 100 g paneer, mix with 2 tbsp curd, tikka masala, chilli, salt. Air-fry at 180°C for 12 min, shake halfway. Add onion and capsicum chunks.</p>
+    <p><b>Soya tikka</b>: soak 40 g soya chunks in water in the morning (or 20 min in kettle-hot water), squeeze out the water, coat in curd + tikka masala + a few drops of oil. 190°C for 10 min.</p>
+    <p><b>Air-fryer omelette / bhurji</b>: whisk 2 eggs + 3 whites with onion, chilli, salt in a small greased steel bowl. 160°C for 8–10 min. For bhurji, stir with a fork at 5 min.</p>
+    <p><b>Air-fryer "boiled" eggs</b>: put whole eggs straight in the basket, 130°C for 15 min, then into cold water. Make 6 at a time, they keep 3 days in the fridge.</p>
     <p><b>Egg muffins</b>: whisk 4 eggs with veggies, pour into silicone cups, air-fry at 160°C for 10–12 min. Makes 2 days of snacks.</p>
     <p><b>Overnight oats</b>: 40 g oats + 1 scoop whey + 150 ml milk + ½ banana in a jar, fridge overnight.</p>`],
-  ['PG weekly shopping list', `<ul class="plain"><li>Eggs: 30-egg tray</li><li>Paneer 200 g × 2–3 (or tofu)</li><li>Soya chunks (a 1 kg pack lasts a month)</li><li>Curd or Greek yogurt cups</li><li>Roasted chana 500 g</li><li>Brown/multigrain bread, oats</li><li>Bananas, apples, oranges</li><li>Cucumber, onion, tomato, lemon, capsicum</li><li>Tikka masala, chaat masala, peri-peri, black salt</li><li>Whey (from Jan), shaker, silicone muffin cups</li><li>Diet Coke / Coke Zero for cravings</li></ul>`],
+  ['PG weekly shopping list', `<ul class="plain"><li>Eggs: 30-egg tray</li><li>Paneer 200 g × 2–3 (or tofu)</li><li>Soya chunks (a 1 kg pack lasts a month)</li><li>Curd or Greek yogurt cups</li><li>Roasted chana 500 g</li><li>Brown/multigrain bread, oats</li><li>Bananas, apples, oranges</li><li>Cucumber, onion, tomato, lemon, capsicum</li><li>Tikka masala, chaat masala, peri-peri, black salt</li><li>Whey (from Jan), shaker, silicone muffin cups, a small steel bowl that fits the air fryer</li><li>Electric kettle (optional, for quick soya soaking and green tea)</li><li>Diet Coke / Coke Zero for cravings</li></ul>`],
   ['Eating out / Swiggy swaps', `<p><b>Order:</b> paneer tikka (dry), tandoori roti, dal tadka (not makhani), egg bhurji, grilled sandwich (no mayo), steamed momos (6), Subway 6" paneer/egg with no sauces except mint, salads and bowls.</p>
     <p><b>Avoid:</b> butter naan, paneer butter masala, biryani, pizza, chhole bhature, rolls dripping with mayo, shakes.</p>
     <p>One meal out a week is fine. Just stick to the swaps.</p>`],
