@@ -12,7 +12,7 @@ let S = load();
 function load() {
   let d = {};
   try { d = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { /* fresh */ }
-  return { days: d.days || {}, body: d.body || {}, steps: d.steps || {}, seen: d.seen || {} };
+  return { days: d.days || {}, body: d.body || {}, steps: d.steps || {}, seen: d.seen || {}, food: d.food || {} };
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save. Is storage full?'); }
@@ -419,9 +419,9 @@ function renderGuide() {
 // ---------- render root ----------
 function render() {
   if (followToday) view = today();
-  ['today', 'plan', 'progress', 'guide'].forEach(t => { $('#' + t).hidden = t !== tab; });
+  ['today', 'diet', 'plan', 'progress', 'guide'].forEach(t => { $('#' + t).hidden = t !== tab; });
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  ({ today: renderToday, plan: renderPlan, progress: renderProgress, guide: renderGuide })[tab]();
+  ({ today: renderToday, diet: renderDiet, plan: renderPlan, progress: renderProgress, guide: renderGuide })[tab]();
 }
 
 // ---------- rest timer ----------
@@ -479,7 +479,7 @@ document.addEventListener('change', e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
   r.onload = () => {
-    try { const d = JSON.parse(r.result); if (!d.days) throw 0; S = { days: d.days || {}, body: d.body || {}, steps: d.steps || {}, seen: d.seen || {} }; save(); toast('Backup restored'); render(); }
+    try { const d = JSON.parse(r.result); if (!d.days) throw 0; S = { days: d.days || {}, body: d.body || {}, steps: d.steps || {}, seen: d.seen || {}, food: d.food || {} }; save(); toast('Backup restored'); render(); }
     catch (err) { toast('That file is not a March Shred backup'); }
   };
   r.readAsText(f);
@@ -490,6 +490,7 @@ document.addEventListener('click', e => {
   if (tb) { go(tb.dataset.tab); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
   const act = a.dataset.act;
+  if (act.startsWith('d-')) { dietAct(a); return; }
   unlockAudio(); keepAwake();
 
   if (act === 'tick') {
@@ -545,7 +546,7 @@ $('#timer').addEventListener('click', e => {
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') { if (followToday && view !== today()) render(); if (lock === null && tab === 'today') keepAwake(); }
+  if (document.visibilityState === 'visible') { if ((followToday && view !== today()) || tab === 'diet') render(); if (lock === null && tab === 'today') keepAwake(); }
 });
 
 render();

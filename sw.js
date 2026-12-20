@@ -1,6 +1,6 @@
 // Offline support: serve from cache, refresh in the background. Bump VERSION after editing files.
-const VERSION = 'shred-v3';
-const FILES = ['./', 'index.html', 'styles.css', 'data.js', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'shred-v4';
+const FILES = ['./', 'index.html', 'styles.css', 'data.js', 'diet.js', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

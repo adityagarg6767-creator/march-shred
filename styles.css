@@ -155,7 +155,7 @@ details.g .body p { margin: 0 0 10px; }
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center;
   background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
-nav.tabs .in { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 560px; }
+nav.tabs .in { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 560px; }
 nav.tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; font-size: 11px; font-weight: 600; color: var(--muted); }
 nav.tabs button svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 nav.tabs button.on { color: var(--accent); }
@@ -176,3 +176,24 @@ nav.tabs button.on { color: var(--accent); }
 .toast { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translate(-50%, -150%); background: var(--ink); color: var(--bg);
   padding: 10px 16px; border-radius: 14px; font-weight: 700; font-size: 14px; z-index: 40; transition: transform .25s; max-width: 90vw; text-align: center; }
 .toast.show { transform: translate(-50%, 0); }
+
+/* diet */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--chip); border-radius: 14px; padding: 4px; margin-bottom: 12px; }
+.seg button { padding: 10px 6px; border-radius: 11px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 0; border-top: 1px solid var(--line); }
+.meal .opt:first-of-type { border-top: 0; }
+.opt .tick { flex: none; width: 40px; height: 40px; }
+.opt.on .tick { background: var(--good); }
+.opt.on .tick svg { stroke: #fff; }
+.opt .otx { flex: 1; min-width: 0; }
+.opt .otx b { display: block; font-size: 15.5px; line-height: 1.25; }
+.opt .otx b em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 1px 5px; margin-left: 4px; vertical-align: 1px; }
+.opt .otx span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.opt .onum { flex: none; text-align: right; font-weight: 800; font-size: 15px; }
+.opt .onum small { display: block; font-weight: 600; font-size: 11.5px; color: var(--muted); }
+.opt.on .otx b { color: var(--good); }
+.chip.slip { background: var(--bad-soft); color: var(--bad); }
+button.chip { font-size: 13px; }
+.rounds.water { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.rounds.water .round { min-width: 0; padding: 0; }
