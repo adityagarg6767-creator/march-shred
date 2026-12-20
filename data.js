@@ -1,7 +1,7 @@
 // March Shred — program data. Edit here to change the plan.
 const PLAN = {
   week1Mon: '2026-12-21',   // Monday of week 1 (used for week numbers)
-  start: '2026-12-22',      // Day 1
+  start: '2026-12-21',      // Day 1
   functions: '2027-03-05',  // wedding functions begin → pump mode
   wedding: '2027-03-10',
   end: '2027-03-15',

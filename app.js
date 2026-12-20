@@ -41,7 +41,6 @@ function scheduled(s) {
   if (s > PLAN.end) return 'DONE';
   if (s >= PLAN.functions) return 'PUMP';
   const wd = parse(s).getDay();
-  if (weekNo(s) === 1) return { 2: 'UA', 3: 'LA', 4: 'CD', 5: 'UB', 6: 'LB', 0: 'REST' }[wd];
   return { 1: 'UA', 2: 'LA', 3: 'CD', 4: 'UB', 5: 'LB', 6: 'WALK', 0: 'REST' }[wd];
 }
 const workoutOf = s => (S.days[s] && S.days[s].wid) || scheduled(s);
@@ -310,7 +309,7 @@ function renderPlan() {
     if (TRAIN.includes(scheduled(d))) { due++; }
     if (isDone(d) && TRAIN.includes(workoutOf(d))) done++;
   }
-  let h = `<div class="top"><div><div class="eyebrow">22 Dec → 10 Mar</div><h1>The Plan</h1><div class="sub">${done} of ${due} gym sessions done</div></div></div>`;
+  let h = `<div class="top"><div><div class="eyebrow">21 Dec → 10 Mar</div><h1>The Plan</h1><div class="sub">${done} of ${due} gym sessions done</div></div></div>`;
   h += `<div class="card small"><div class="chips" style="margin-bottom:8px">${PHASES.slice(0, -1).filter((p, i, a) => a.findIndex(q => q.name === p.name) === i).map(p => `<span class="chip phase" style="background:${p.color}">${p.name}</span>`).join('')}<span class="chip phase" style="background:#e5484d">Functions</span></div>
     <b>UA</b> Upper A · <b>LA</b> Lower A · <b>CD</b> Conditioning · <b>UB</b> Upper B · <b>LB</b> Lower B · <b>W</b> walk · <b>P</b> pump</div>`;
   for (let w = 1; w <= LAST_WEEK; w++) {
