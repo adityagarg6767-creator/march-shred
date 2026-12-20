@@ -37,6 +37,14 @@ const FOOD = {
   salad: { n: 'Salad', k: 30, p: 1 },
   oil: { n: 'Oil / ghee, 1 tsp', k: 45, p: 0 },
   gravy: { n: 'Onion-tomato gravy', k: 80, p: 1 },
+  mchilla: { n: 'Moong dal chilla', k: 110, p: 7 },
+  poha: { n: 'Poha, 1 plate', k: 250, p: 5 },
+  khichdi: { n: 'Moong dal khichdi, 1 katori', k: 200, p: 7 },
+  palak: { n: 'Palak paneer, 1 katori', k: 230, p: 14 },
+  kchana: { n: 'Kala chana chaat, 1 katori', k: 160, p: 9 },
+  makhana: { n: 'Roasted makhana 25 g', k: 90, p: 2 },
+  chaas: { n: 'Chaas / buttermilk, 1 glass', k: 40, p: 2 },
+  tofu: { n: 'Tofu 100 g', k: 120, p: 12 },
   // extras / slips
   sweet: { n: 'Mithai, 1 piece', k: 150, p: 2 },
   icecream: { n: 'Ice cream, 1 scoop', k: 150, p: 2 },
@@ -67,23 +75,33 @@ const MEALS = {
       opt('Veggie omelette + 2 brown bread', '2 eggs + 3 whites', { egg: 2, white: 3, oil: 1, bread: 2 }),
       opt('Paneer besan chilla', '2 chillas, 50 g paneer filling, 1 katori dahi', { chilla: 2, paneer: 0.5, dahi: 1 }),
       opt('Whey + 2 boiled eggs + banana', 'Shake right after the gym', { whey: 1, egg: 2, fruit: 1 }, { whey: true }),
+      opt('Moong chilla with paneer', '2 moong dal chillas, 50 g paneer stuffing, green chutney', { mchilla: 2, paneer: 0.5 }),
+      opt('Poha + eggs', '1 plate poha (less oil, add peas) + 2 boiled eggs + 2 whites', { poha: 1, egg: 2, white: 2 }),
+      opt('Grilled paneer sandwich', '2 brown bread, 75 g paneer, onion, capsicum, chutney', { bread: 2, paneer: 0.75 }),
     ] },
     { id: 'lunch', name: 'Lunch', time: '2:00 pm', note: 'Roti OR rice, never both. No ghee on roti.', opts: [
       opt('Roti thali', '2 roti, dal, sabzi, dahi, salad', { roti: 2, dal: 1, sabzi: 1, dahi: 1, salad: 1 }),
       opt('Rice thali', '1 katori rice, dal, sabzi, dahi, salad', { rice: 1, dal: 1, sabzi: 1, dahi: 1, salad: 1 }),
       opt('Rajma / chole + rice', '1 katori each, dahi, salad', { rajma: 1, rice: 1, dahi: 1, salad: 1 }),
+      opt('Palak paneer + roti', '1 katori palak paneer, 2 roti, ½ katori dal, salad', { palak: 1, roti: 2, dal: 0.5, salad: 1 }),
+      opt('Moong dal khichdi + dahi', '1½ katori khichdi, dahi, salad. No ghee on top', { khichdi: 1.5, dahi: 1, salad: 1 }),
     ] },
     { id: 'snack', name: 'Evening snack', time: '5:30 pm', opts: [
       opt('2 boiled eggs + green tea', 'Salt, pepper, chaat masala', { egg: 2, black: 1 }),
       opt('Hung curd bowl', '150 g hung curd, cinnamon, ½ apple', { hung: 1, fruit: 0.5 }),
       opt('Sprouts chaat', 'Onion, tomato, lemon, chaat masala', { sprouts: 1 }),
       opt('Roasted chana + fruit', '', { chana: 1, fruit: 1 }),
+      opt('Kala chana chaat', 'Boiled kala chana, onion, tomato, lemon', { kchana: 1 }),
+      opt('Makhana + chaas + 2 whites', 'Roasted makhana, masala chaas, 2 boiled egg whites', { makhana: 1, chaas: 1, white: 2 }),
     ] },
     { id: 'dinner', name: 'Dinner', time: '8:30 pm', note: 'Biggest protein, smallest carbs. Done by 9.', opts: [
       opt('Soya chunk sabzi + roti', '40 g dry soya in gravy, 1 roti, dahi, salad', { soya: 1.33, gravy: 1, roti: 1, dahi: 1, salad: 1 }),
       opt('Paneer bhurji + roti', '100 g paneer, 1 tsp oil, 1 roti, sabzi, salad', { paneer: 1, oil: 1, roti: 1, sabzi: 1, salad: 1 }),
       opt('Egg curry + roti', '3 eggs in gravy, 1 roti, salad', { egg: 3, gravy: 1, roti: 1, salad: 1 }),
       opt('Dal-roti + egg white bhurji', '1 katori dal, 2 roti, 4 whites, salad', { dal: 1, roti: 2, white: 4, oil: 0.5, salad: 1 }),
+      opt('Air-fryer paneer tikka', '100 g paneer + curd marinade, onion, capsicum, 1 roti, salad', { paneer: 1, dahi: 0.3, roti: 1, salad: 1 }),
+      opt('Soya keema + roti', '40 g soya granules, onion-tomato masala, peas, 1 roti, dahi', { soya: 1.33, gravy: 1, roti: 1, dahi: 1 }),
+      opt('Palak paneer + roti + dahi', '1 katori palak paneer, 1 roti, dahi, salad', { palak: 1, roti: 1, dahi: 1, salad: 1 }),
     ] },
     NIGHT,
   ],
@@ -93,23 +111,33 @@ const MEALS = {
       opt('Microwave mug omelette + bread', '2 eggs + 3 whites, onion, chilli, salt. 2 min, stir at 1 min', { egg: 2, white: 3, bread: 2 }),
       opt('Whey + 2 boiled eggs + banana', 'Fastest option. Boil a batch of eggs every 2 days', { whey: 1, egg: 2, fruit: 1 }, { whey: true }),
       opt('Overnight protein oats', 'Night before: 40 g oats + 1 scoop whey + 150 ml milk + ½ banana', { oats: 1, whey: 1, milk: 0.6, fruit: 0.5 }, { whey: true }),
+      opt('Air-fryer egg muffins + bread', 'Batch-made: 3 egg muffins (veggies inside) + 1 brown bread', { egg: 3, bread: 1 }),
+      opt('Paneer sandwich (pack it)', '2 brown bread, 75 g paneer, onion, chutney. Air-fry 5 min', { bread: 2, paneer: 0.75 }),
+      opt('Greek yogurt protein bowl', '150 g Greek yogurt + ½ scoop whey + banana + cinnamon', { hung: 1, whey: 0.5, fruit: 1 }, { whey: true }),
     ] },
     { id: 'lunch', name: 'Office lunch', time: '1:30 pm', note: 'Half plate sabzi/salad, quarter protein, quarter roti/rice.', opts: [
       opt('Canteen thali: roti', '2 roti, dal, sabzi, dahi/raita, salad', { roti: 2, dal: 1, sabzi: 1, dahi: 1, salad: 1 }),
       opt('Canteen thali: rice', '1 katori rice, dal, sabzi, dahi, salad', { rice: 1, dal: 1, sabzi: 1, dahi: 1, salad: 1 }),
       opt('Paneer / chole day', 'Pick the paneer/chole, leave extra gravy. 2 roti, dahi, salad', { paneer: 0.7, gravy: 1, roti: 2, dahi: 1, salad: 1 }),
+      opt('Rajma-chawal day', '1 katori rajma, 1 katori rice, raita, salad. No second helping', { rajma: 1, rice: 1, dahi: 1, salad: 1 }),
+      opt('Egg curry day', '2 eggs from the curry, 2 roti, salad, raita', { egg: 2, gravy: 1, roti: 2, dahi: 1, salad: 1 }),
     ] },
     { id: 'snack', name: 'Office snack', time: '5:00 pm', note: 'Carry it. The office vending machine is the enemy.', opts: [
       opt('Roasted chana + black coffee', '', { chana: 1, black: 1 }),
       opt('2 boiled eggs', 'Carry from the PG', { egg: 2 }),
       opt('Greek yogurt cup + fruit', '', { hung: 0.67, fruit: 1 }),
       opt('Whey shake', 'Shaker + 1 scoop in office drawer', { whey: 1 }, { whey: true }),
+      opt('Makhana + chaas', 'Roasted makhana pack + masala chaas from the canteen', { makhana: 1, chaas: 1 }),
+      opt('Sprouts / chana chaat box', 'Packed from the PG, or a ready sprouts pack', { sprouts: 1 }),
     ] },
     { id: 'dinner', name: 'Dinner at PG', time: '8:30 pm', opts: [
       opt('Air-fryer paneer tikka', '100 g paneer + curd marinade, salad, 1 roti', { paneer: 1, dahi: 0.3, roti: 1, salad: 1 }),
       opt('Air-fryer soya tikka', '40 g soya, curd + tikka masala, salad, 1 roti', { soya: 1.33, dahi: 0.5, oil: 0.5, roti: 1, salad: 1 }),
       opt('Egg bhurji + 2 bread', '3 eggs + 3 whites, salad', { egg: 3, white: 3, bread: 2, salad: 1 }),
       opt('PG food / ordered', 'Dal + 2 roti + sabzi + 2 boiled eggs. No naan, no butter', { dal: 1, roti: 2, sabzi: 1, egg: 2 }),
+      opt('Microwave soya masala bowl', '40 g soya: microwave 4 min in water, squeeze, toss with curd + masala, 2 bread', { soya: 1.33, dahi: 0.5, bread: 2, salad: 1 }),
+      opt('Air-fryer tofu tikka', '150 g tofu, curd + peri-peri, 180°C 12 min, salad, 1 roti', { tofu: 1.5, dahi: 0.3, roti: 1, salad: 1 }),
+      opt('Peri-peri egg + paneer bowl', '2 boiled eggs + 50 g air-fried paneer + big salad + 1 roti', { egg: 2, paneer: 0.5, salad: 1, roti: 1 }),
     ] },
     NIGHT,
   ],
@@ -165,6 +193,21 @@ function dietTotals(d) {
   return { k, p };
 }
 
+// Daily rotation: a different suggested dish per meal every day (whey dishes only once whey starts).
+const ROTATE = ['post', 'lunch', 'snack', 'dinner'];
+function todaysPick(d, m) {
+  const k = ROTATE.indexOf(m.id); if (k < 0) return -1;
+  const wheyOn = d >= DIET.wheyFrom;
+  const ok = m.opts.map((o, i) => i).filter(i => wheyOn || !m.opts[i].whey);
+  const n = Math.max(0, between(PLAN.start, d));
+  return ok[(n + k * 2) % ok.length];
+}
+function menuText(d) {
+  const mode = dietMode(d);
+  return `Today's menu (${fmt(d)}):\n` + MEALS[mode].filter(m => ROTATE.includes(m.id))
+    .map(m => { const o = m.opts[todaysPick(d, m)]; return `• ${m.name}: ${o.t}${o.d ? ` (${o.d})` : ''}`; }).join('\n');
+}
+
 // ---------- render ----------
 function renderDiet() {
   const d = today(), F = S.food[d] || { meals: {}, extras: [], water: 0, wins: {} }, mode = dietMode(d);
@@ -180,13 +223,19 @@ function renderDiet() {
     <div class="row between" style="margin-top:14px"><b>Water</b><span class="small muted">${((F.water || 0) * 0.5).toFixed(1)} / ${DIET.waterTarget * 0.5} L</span></div>
     <div class="rounds water">${Array.from({ length: DIET.waterTarget }, (_, i) => `<button class="round ${i < (F.water || 0) ? 'done' : ''}" data-act="d-water" data-n="${i + 1}">💧</button>`).join('')}</div></div>`;
 
+  h += `<div class="section-title">Today's menu ★</div><div class="card">${MEALS[mode].filter(m => ROTATE.includes(m.id)).map(m => {
+    const i = todaysPick(d, m), o = m.opts[i], done = F.meals[m.id] !== undefined;
+    return `<div class="list-ex"><div><div class="rp">${esc(m.time)} · ${esc(m.name)}</div><div class="nm">${esc(o.t)}</div></div>${done ? `<span class="chip" style="background:var(--good-soft);color:var(--good)">✓ eaten</span>` : `<button class="chip" data-act="d-meal" data-m="${m.id}" data-i="${i}">Ate it</button>`}</div>`;
+  }).join('')}
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="d-share">${mode === 'home' ? 'Send to Mummy' : 'Share menu'}</button><span class="small muted">A new menu every day. Swap any meal below.</span></div></div>`;
+
   MEALS[mode].forEach(m => {
-    const sel = F.meals[m.id];
+    const sel = F.meals[m.id], pick = todaysPick(d, m);
     h += `<div class="section-title">${esc(m.time)} · ${esc(m.name)}</div><div class="card meal">${m.note ? `<div class="small muted" style="margin:-2px 0 6px">${esc(m.note)}</div>` : ''}`;
     m.opts.forEach((o, i) => {
       const s = sumItems(o.items), on = sel === i, soon = o.whey && !wheyOn;
       h += `<button class="opt ${on ? 'on' : ''}" data-act="d-meal" data-m="${m.id}" data-i="${i}"><span class="tick">${I.check}</span>
-        <span class="otx"><b>${esc(o.t)}${soon ? ' <em>from Jan</em>' : ''}</b>${o.d ? `<span>${esc(o.d)}</span>` : ''}</span>
+        <span class="otx"><b>${esc(o.t)}${i === pick ? ' <em class="pick">★ today</em>' : ''}${soon ? ' <em>from Jan</em>' : ''}</b>${o.d ? `<span>${esc(o.d)}</span>` : ''}</span>
         <span class="onum">${s.p} g<small>${s.k} kcal</small></span></button>`;
     });
     h += '</div>';
@@ -208,6 +257,12 @@ function renderDiet() {
 
 function dietAct(a) {
   const d = today(), F = food(d), act = a.dataset.act;
+  if (act === 'd-share') {
+    const text = menuText(d);
+    if (navigator.share) navigator.share({ text }).catch(() => { });
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Menu copied'));
+    return;
+  }
   if (act === 'd-mode') { F.mode = a.dataset.m; F.meals = {}; }
   else if (act === 'd-meal') { const m = a.dataset.m, i = +a.dataset.i; if (F.meals[m] === i) delete F.meals[m]; else F.meals[m] = i; }
   else if (act === 'd-add') { F.extras.push(a.dataset.f); toast(`Added: ${FOOD[a.dataset.f].n}`); }
